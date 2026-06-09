@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Credit Card | Premium Cards Gallery</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .logo h1 {
+            color: #1e3a5f;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .logo p {
+            color: #475569;
+            font-size: 0.7rem;
+        }
+        
+        /* Three Line Menu Button (Hamburger) - Admin Access */
+        .menu-btn {
+            background: rgba(30,58,95,0.15);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: 0.3s;
+            border: 1px solid rgba(30,58,95,0.2);
+        }
+        .menu-btn:hover {
+            background: rgba(30,58,95,0.25);
+            transform: scale(1.05);
+        }
+        .menu-btn span {
+            width: 24px;
+            height: 2px;
+            background: #1e3a5f;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .menu-btn span:nth-child(1) { width: 24px; }
+        .menu-btn span:nth-child(2) { width: 18px; }
+        .menu-btn span:nth-child(3) { width: 24px; }
+
+        /* Admin Bar */
+        .admin-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            background: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .add-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+        }
+        .search-box {
+            background: #f1f5f9;
+            border-radius: 48px;
+            padding: 6px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 8px;
+            width: 240px;
+            outline: none;
+        }
+
+        /* Cards Grid - 4 cards per row */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1200px) {
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            body { padding: 1rem; }
+        }
+
+        /* Credit Card Design */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.2);
+        }
+
+        /* Corner Logo - Top Right */
+        .corner-logo {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: auto;
+            height: auto;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .corner-logo i {
+            font-size: 1.2rem;
+            color: #3b82f6;
+        }
+        .corner-logo img {
+            max-width: 50px;
+            max-height: 35px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        /* Logo Area - MEGA WIDE LOGO */
+        .logo-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem 0.8rem 1rem;
+            background: linear-gradient(145deg, #f8fafc, #ffffff);
+        }
+        .card-logo {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 180px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+        .card-logo-fallback {
+            font-size: 7rem;
+            color: #3b82f6;
+        }
+        
+        /* Thin Text Below Logo */
+        .card-subtext {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 8px;
+            padding: 4px 8px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            display: inline-block;
+            width: auto;
+            max-width: 90%;
+            letter-spacing: 0.3px;
+        }
+
+        /* Button Top Text - Above Apply & Share Buttons */
+        .button-top-text {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin: 0 0 6px 0;
+            padding: 5px 10px;
+            background: #e0f2fe;
+            border-radius: 30px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 0.5px;
+        }
+
+        /* Buttons Section */
+        .buttons-section {
+            padding: 0.8rem 1rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+            margin-top: auto;
+        }
+        .buttons-row {
+            display: flex;
+            gap: 12px;
+        }
+        .apply-btn, .share-btn {
+            flex: 1;
+            border: none;
+            padding: 10px 0;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .apply-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+        .share-btn {
+            background: #eef2ff;
+            color: #1e40af;
+        }
+        .apply-btn:hover, .share-btn:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+
+        /* Admin Controls */
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            padding: 8px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        .edit-card, .delete-card {
+            background: transparent;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .edit-card {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+        .delete-card {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-content h2 {
+            margin-bottom: 1rem;
+        }
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            margin: 0.5rem 0;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 60px;
+        }
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            text-align: center;
+            margin: 10px 0;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+        .preview-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .preview-area img {
+            width: 160px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 60px;
+            z-index: 1100;
+            font-size: 0.8rem;
+        }
+        .corner-upload-area {
+            border: 1px dashed #cbd5e1;
+            border-radius: 1rem;
+            padding: 0.5rem;
+            text-align: center;
+            margin: 8px 0;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+        .corner-preview {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+        .corner-preview img {
+            max-width: 60px;
+            max-height: 35px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <h1><i class="fas fa-credit-card"></i> Credit Card</h1>
+            <p>Premium Credit Card Gallery</p>
+        </div>
+        <!-- Three Line Hamburger Menu Button - Admin Access -->
+        <div class="menu-btn" id="adminMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <div id="adminBar" class="admin-bar" style="display: none;">
+        <button id="addCardBtn" class="add-btn"><i class="fas fa-plus"></i> Add New Card</button>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search cards...">
+        </div>
+    </div>
+
+    <div id="cardsContainer" class="cards-grid"></div>
+</div>
+
+<!-- Login Modal - No Auto-filled credentials -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h2><i class="fas fa-shield-alt"></i> Admin Login</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <div class="modal-buttons">
+            <button id="loginBtn" class="add-btn" style="background:#1f3a4b;">Login</button>
+            <button id="closeLoginBtn" class="edit-card">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Card Modal -->
+<div id="cardModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Add / Edit Card</h2>
+        
+        <label style="font-weight: 600; font-size: 0.8rem;">📷 Mega Wide Logo</label>
+        <div class="upload-area" id="uploadZone">
+            <i class="fas fa-cloud-upload-alt" style="font-size: 1.8rem; color: #3b82f6;"></i>
+            <p>Click to upload main logo</p>
+            <input type="file" id="logoUpload" accept="image/*" style="display: none;">
+            <button type="button" id="chooseFileBtn" class="edit-card" style="margin-top: 5px;">Choose File</button>
+        </div>
+        <div id="imagePreview" class="preview-area" style="display: none;">
+            <img id="previewImg" alt="preview">
+            <button type="button" id="removeImageBtn" class="delete-card">Remove</button>
+        </div>
+        <input type="hidden" id="logoData">
+
+        <label style="font-weight: 600; font-size: 0.8rem; margin-top: 10px;">📝 Thin Text (Below Logo)</label>
+        <input type="text" id="subtextInput" placeholder="e.g., Limited Time Offer" value="Premium Credit Card">
+
+        <label style="font-weight: 600; font-size: 0.8rem; margin-top: 10px;">📢 Text Above Buttons</label>
+        <input type="text" id="buttonTopTextInput" placeholder="e.g., Get Your Card Today" value="Get Your Card Today">
+
+        <label style="font-weight: 600; font-size: 0.8rem; margin-top: 10px;">🔹 Corner Logo (Top-Right - Optional)</label>
+        <div class="corner-upload-area" id="cornerUploadZone">
+            <i class="fas fa-arrow-up-right-from-square" style="font-size: 1.2rem; color: #3b82f6;"></i>
+            <p>Click to upload corner logo (optional)</p>
+            <input type="file" id="cornerLogoUpload" accept="image/*" style="display: none;">
+            <button type="button" id="chooseCornerBtn" class="edit-card" style="margin-top: 5px;">Choose Corner Logo</button>
+        </div>
+        <div id="cornerPreview" class="corner-preview" style="display: none;">
+            <img id="cornerPreviewImg" alt="corner preview">
+            <button type="button" id="removeCornerBtn" class="delete-card">Remove</button>
+        </div>
+        <input type="hidden" id="cornerLogoData">
+
+        <label style="font-weight: 600; font-size: 0.8rem; margin-top: 10px;">🔗 Apply Link</label>
+        <input type="text" id="applyLinkInput" placeholder="https://example.com/apply-now" value="https://example.com/apply">
+
+        <div class="modal-buttons">
+            <button id="saveCardDataBtn" class="add-btn">Save Card</button>
+            <button id="closeCardModalBtn" class="edit-card">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== PERSISTENT DATA USING localStorage ==========
+    let cards = [];
+
+    // Load data from localStorage on page load
+    function loadData() {
+        const saved = localStorage.getItem('creditCardData');
+        if(saved) {
+            cards = JSON.parse(saved);
+        }
+        if(!cards || cards.length === 0) {
+            // Default 8 cards with clean text (no emojis)
+            cards = [
+                { id: "1", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Get Your Card Today", applyLink: "https://example.com/apply1" },
+                { id: "2", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Apply in 2 Minutes", applyLink: "https://example.com/apply2" },
+                { id: "3", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Lifetime Free Card", applyLink: "https://example.com/apply3" },
+                { id: "4", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Limited Period Offer", applyLink: "https://example.com/apply4" },
+                { id: "5", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Best for Online Shopping", applyLink: "https://example.com/apply5" },
+                { id: "6", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Free Airport Lounge", applyLink: "https://example.com/apply6" },
+                { id: "7", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Exclusive Benefits", applyLink: "https://example.com/apply7" },
+                { id: "8", logo: "", cornerLogo: "", subtext: "limited offer", buttonTopText: "Trusted by Millions", applyLink: "https://example.com/apply8" }
+            ];
+            saveData();
+        }
+    }
+
+    // Save data to localStorage
+    function saveData() {
+        localStorage.setItem('creditCardData', JSON.stringify(cards));
+    }
+
+    let isAdmin = false;
+    let editingId = null;
+    let currentLogoBase64 = "";
+    let currentCornerLogoBase64 = "";
+
+    // DOM Elements
+    const cardsContainer = document.getElementById("cardsContainer");
+    const adminBar = document.getElementById("adminBar");
+    const adminMenuBtn = document.getElementById("adminMenuBtn");
+    const loginModal = document.getElementById("loginModal");
+    const cardModal = document.getElementById("cardModal");
+    const addCardBtn = document.getElementById("addCardBtn");
+    const saveCardDataBtn = document.getElementById("saveCardDataBtn");
+    const closeCardModalBtn = document.getElementById("closeCardModalBtn");
+    const closeLoginBtn = document.getElementById("closeLoginBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const searchInput = document.getElementById("searchInput");
+    const modalTitle = document.getElementById("modalTitle");
+    const applyLinkInput = document.getElementById("applyLinkInput");
+    const subtextInput = document.getElementById("subtextInput");
+    const buttonTopTextInput = document.getElementById("buttonTopTextInput");
+    const logoUpload = document.getElementById("logoUpload");
+    const chooseFileBtn = document.getElementById("chooseFileBtn");
+    const uploadZone = document.getElementById("uploadZone");
+    const imagePreview = document.getElementById("imagePreview");
+    const previewImg = document.getElementById("previewImg");
+    const removeImageBtn = document.getElementById("removeImageBtn");
+    const logoDataHidden = document.getElementById("logoData");
+    const cornerLogoUpload = document.getElementById("cornerLogoUpload");
+    const chooseCornerBtn = document.getElementById("chooseCornerBtn");
+    const cornerUploadZone = document.getElementById("cornerUploadZone");
+    const cornerPreview = document.getElementById("cornerPreview");
+    const cornerPreviewImg = document.getElementById("cornerPreviewImg");
+    const removeCornerBtn = document.getElementById("removeCornerBtn");
+    const cornerLogoDataHidden = document.getElementById("cornerLogoData");
+
+    function showToast(msg, isError = false) {
+        let old = document.querySelector(".toast");
+        if(old) old.remove();
+        let toast = document.createElement("div");
+        toast.className = "toast";
+        toast.style.background = isError ? "#dc2626" : "#059669";
+        toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    function renderCards() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        let filtered = cards;
+        
+        if(filtered.length === 0) {
+            cardsContainer.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem; background:rgba(255,255,255,0.5); border-radius:2rem; color:#1e3a5f;">No cards found. Admin can add new cards.</div>`;
+            return;
+        }
+
+        cardsContainer.innerHTML = filtered.map(card => {
+            let logoHtml = '';
+            if(card.logo && card.logo.trim() !== "") {
+                logoHtml = `<img class="card-logo" src="${card.logo}" alt="logo">`;
+            } else {
+                logoHtml = `<i class="fas fa-credit-card card-logo-fallback"></i>`;
+            }
+            
+            let cornerHtml = '';
+            if(card.cornerLogo && card.cornerLogo.trim() !== "") {
+                cornerHtml = `<img src="${card.cornerLogo}" alt="corner">`;
+            } else {
+                cornerHtml = `<i class="fas fa-gem"></i>`;
+            }
+            
+            let subtextHtml = '';
+            if(card.subtext && card.subtext.trim() !== "") {
+                subtextHtml = `<div class="card-subtext">${escapeHtml(card.subtext)}</div>`;
+            }
+            
+            let buttonTopHtml = '';
+            if(card.buttonTopText && card.buttonTopText.trim() !== "") {
+                buttonTopHtml = `<div class="button-top-text">${escapeHtml(card.buttonTopText)}</div>`;
+            }
+            
+            return `
+                <div class="card" data-id="${card.id}">
+                    <div class="corner-logo">
+                        ${cornerHtml}
+                    </div>
+                    <div class="logo-area">
+                        ${logoHtml}
+                        ${subtextHtml}
+                    </div>
+                    <div class="buttons-section">
+                        ${buttonTopHtml}
+                        <div class="buttons-row">
+                            <button class="apply-btn" data-link="${card.applyLink}"><i class="fas fa-arrow-right"></i> APPLY</button>
+                            <button class="share-btn" data-link="${card.applyLink}" data-name="Credit Card"><i class="fas fa-share-alt"></i> SHARE</button>
+                        </div>
+                    </div>
+                    ${isAdmin ? `
+                        <div class="admin-controls">
+                            <button class="edit-card" data-id="${card.id}"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="delete-card" data-id="${card.id}"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }).join('');
+
+        // Apply Buttons
+        document.querySelectorAll('.apply-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const link = btn.getAttribute('data-link');
+                if(link && link !== "#" && link !== "") {
+                    window.open(link, '_blank');
+                } else {
+                    showToast("Link not available", true);
+                }
+            });
+        });
+        
+        // Share Buttons
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const link = btn.getAttribute('data-link');
+                const cardName = btn.getAttribute('data-name') || "Credit Card";
+                
+                if(!link || link === "#" || link === "") {
+                    showToast("No link available to share", true);
+                    return;
+                }
+                
+                if(navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: cardName,
+                            text: "Check out this amazing credit card offer!",
+                            url: link
+                        });
+                        showToast("Shared successfully!");
+                    } catch (err) {
+                        if(err.name !== 'AbortError') {
+                            await copyToClipboard(link);
+                        }
+                    }
+                } else {
+                    await copyToClipboard(link);
+                }
+            });
+        });
+        
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast("Link copied to clipboard! You can now share it.");
+            } catch (err) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast("Link copied to clipboard!");
+            }
+        }
+
+        if(isAdmin) {
+            document.querySelectorAll('.edit-card').forEach(btn => {
+                btn.addEventListener('click', (e) => openEditModal(btn.getAttribute('data-id')));
+            });
+            document.querySelectorAll('.delete-card').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if(confirm("Delete this card?")) {
+                        cards = cards.filter(c => c.id !== btn.getAttribute('data-id'));
+                        saveData();
+                        renderCards();
+                        showToast("Card deleted");
+                    }
+                });
+            });
+        }
+    }
+    
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function openAddModal() {
+        editingId = null;
+        modalTitle.innerText = "Add New Card";
+        currentLogoBase64 = "";
+        currentCornerLogoBase64 = "";
+        logoDataHidden.value = "";
+        cornerLogoDataHidden.value = "";
+        imagePreview.style.display = "none";
+        cornerPreview.style.display = "none";
+        previewImg.src = "";
+        cornerPreviewImg.src = "";
+        logoUpload.value = "";
+        cornerLogoUpload.value = "";
+        subtextInput.value = "Premium Credit Card";
+        buttonTopTextInput.value = "Get Your Card Today";
+        applyLinkInput.value = "https://example.com/apply";
+        cardModal.style.display = "flex";
+    }
+
+    function openEditModal(id) {
+        const card = cards.find(c => c.id === id);
+        if(!card) return;
+        editingId = id;
+        modalTitle.innerText = "Edit Card";
+        
+        if(card.logo && card.logo.trim() !== "") {
+            currentLogoBase64 = card.logo;
+            logoDataHidden.value = card.logo;
+            previewImg.src = card.logo;
+            imagePreview.style.display = "flex";
+        } else {
+            currentLogoBase64 = "";
+            logoDataHidden.value = "";
+            imagePreview.style.display = "none";
+        }
+        
+        if(card.cornerLogo && card.cornerLogo.trim() !== "") {
+            currentCornerLogoBase64 = card.cornerLogo;
+            cornerLogoDataHidden.value = card.cornerLogo;
+            cornerPreviewImg.src = card.cornerLogo;
+            cornerPreview.style.display = "flex";
+        } else {
+            currentCornerLogoBase64 = "";
+            cornerLogoDataHidden.value = "";
+            cornerPreview.style.display = "none";
+        }
+        
+        subtextInput.value = card.subtext || "";
+        buttonTopTextInput.value = card.buttonTopText || "";
+        applyLinkInput.value = card.applyLink || "https://example.com/apply";
+        cardModal.style.display = "flex";
+    }
+
+    function saveCard() {
+        const finalLogo = currentLogoBase64 || "";
+        const finalCornerLogo = currentCornerLogoBase64 || "";
+        const subtext = subtextInput.value.trim() || "";
+        const buttonTopText = buttonTopTextInput.value.trim() || "";
+        const applyLink = applyLinkInput.value.trim() || "#";
+        
+        if(editingId) {
+            const index = cards.findIndex(c => c.id === editingId);
+            if(index !== -1) {
+                cards[index] = {
+                    ...cards[index],
+                    logo: finalLogo,
+                    cornerLogo: finalCornerLogo,
+                    subtext: subtext,
+                    buttonTopText: buttonTopText,
+                    applyLink: applyLink
+                };
+                showToast("Card updated!");
+            }
+        } else {
+            const newId = Date.now().toString();
+            cards.push({
+                id: newId,
+                logo: finalLogo,
+                cornerLogo: finalCornerLogo,
+                subtext: subtext,
+                buttonTopText: buttonTopText,
+                applyLink: applyLink
+            });
+            showToast(`New card added successfully!`);
+        }
+        saveData();
+        cardModal.style.display = "none";
+        renderCards();
+    }
+
+    // Main Logo Upload
+    function setupImageUpload() {
+        const openFilePicker = () => logoUpload.click();
+        chooseFileBtn.addEventListener('click', openFilePicker);
+        uploadZone.addEventListener('click', openFilePicker);
+        
+        logoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if(file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    currentLogoBase64 = ev.target.result;
+                    logoDataHidden.value = currentLogoBase64;
+                    previewImg.src = currentLogoBase64;
+                    imagePreview.style.display = "flex";
+                    showToast("Mega wide logo uploaded!");
+                };
+                reader.readAsDataURL(file);
+            } else {
+                showToast("Please select a valid image file", true);
+            }
+        });
+        
+        removeImageBtn.addEventListener('click', () => {
+            currentLogoBase64 = "";
+            logoDataHidden.value = "";
+            imagePreview.style.display = "none";
+            previewImg.src = "";
+            logoUpload.value = "";
+            showToast("Main logo removed");
+        });
+    }
+    
+    // Corner Logo Upload
+    function setupCornerUpload() {
+        const openCornerPicker = () => cornerLogoUpload.click();
+        chooseCornerBtn.addEventListener('click', openCornerPicker);
+        cornerUploadZone.addEventListener('click', openCornerPicker);
+        
+        cornerLogoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if(file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    currentCornerLogoBase64 = ev.target.result;
+                    cornerLogoDataHidden.value = currentCornerLogoBase64;
+                    cornerPreviewImg.src = currentCornerLogoBase64;
+                    cornerPreview.style.display = "flex";
+                    showToast("Corner logo uploaded successfully!");
+                };
+                reader.readAsDataURL(file);
+            } else {
+                showToast("Please select a valid image file for corner logo", true);
+            }
+        });
+        
+        removeCornerBtn.addEventListener('click', () => {
+            currentCornerLogoBase64 = "";
+            cornerLogoDataHidden.value = "";
+            cornerPreview.style.display = "none";
+            cornerPreviewImg.src = "";
+            cornerLogoUpload.value = "";
+            showToast("Corner logo removed");
+        });
+    }
+
+    function adminLogin() {
+        const user = document.getElementById("loginUser").value.trim();
+        const pass = document.getElementById("loginPass").value.trim();
+        // Hardcoded credentials: username "admin", password "adminAjay"
+        if(user === "admin" && pass === "adminAjay") {
+            isAdmin = true;
+            loginModal.style.display = "none";
+            adminBar.style.display = "flex";
+            renderCards();
+            showToast("Admin login successful!");
+            addLogoutButton();
+        } else {
+            showToast("Wrong credentials!", true);
+        }
+    }
+
+    function addLogoutButton() {
+        if(document.getElementById("logoutBtn")) return;
+        const logoutDiv = document.createElement("div");
+        logoutDiv.id = "logoutBtn";
+        logoutDiv.style.position = "fixed";
+        logoutDiv.style.bottom = "20px";
+        logoutDiv.style.right = "20px";
+        logoutDiv.style.background = "#1e293b";
+        logoutDiv.style.padding = "8px 20px";
+        logoutDiv.style.borderRadius = "40px";
+        logoutDiv.style.color = "white";
+        logoutDiv.style.cursor = "pointer";
+        logoutDiv.style.zIndex = "999";
+        logoutDiv.style.fontWeight = "600";
+        logoutDiv.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+        logoutDiv.onclick = () => {
+            isAdmin = false;
+            adminBar.style.display = "none";
+            renderCards();
+            logoutDiv.remove();
+            showToast("Logged out");
+        };
+        document.body.appendChild(logoutDiv);
+    }
+
+    // Three line menu button click - opens admin login
+    adminMenuBtn.addEventListener("click", () => {
+        if(!isAdmin) loginModal.style.display = "flex";
+        else showToast("Already in admin mode");
+    });
+    loginBtn.addEventListener("click", adminLogin);
+    closeLoginBtn.addEventListener("click", () => loginModal.style.display = "none");
+    addCardBtn?.addEventListener("click", openAddModal);
+    saveCardDataBtn.addEventListener("click", saveCard);
+    closeCardModalBtn.addEventListener("click", () => cardModal.style.display = "none");
+    searchInput.addEventListener("input", () => renderCards());
+    window.onclick = (e) => {
+        if(e.target === loginModal) loginModal.style.display = "none";
+        if(e.target === cardModal) cardModal.style.display = "none";
+    };
+
+    // Initialize
+    loadData();
+    setupImageUpload();
+    setupCornerUpload();
+    renderCards();
+    if(!isAdmin) adminBar.style.display = "none";
+</script>
+</body>
+</html>
